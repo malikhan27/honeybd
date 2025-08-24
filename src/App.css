@@ -1,0 +1,823 @@
+
+
+.App {
+  text-align: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #000000 0%, #8B0000 50%, #000000 100%);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+  position: relative;
+  overflow: hidden;
+  font-family: 'Bitcount', sans-serif;
+  color: #fff;
+}
+
+@keyframes gradientBG {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.content {
+  position: relative;
+  z-index: 10;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.birthday-headline {
+  font-size: 3.5rem;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.7), 0 0 20px rgba(255, 0, 0, 0.5);
+  margin-bottom: 30px;
+  background: linear-gradient(to right, #ff0000, #ffffff, #ff0000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse 2s infinite, glow 1.5s ease-in-out infinite alternate;
+  position: relative;
+  z-index: 20;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #ff0000, 0 0 20px #ff0000;
+  }
+  to {
+    text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff0000, 0 0 40px #ff0000;
+  }
+}
+
+.name {
+  font-weight: bold;
+  text-decoration: underline;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+}
+
+.images-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  margin: 30px 0;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 20;
+}
+
+.birthday-image {
+  width: 150px;
+  height: 150px;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(255, 0, 0, 0.5);
+  background: rgba(0, 0, 0, 0.3);
+  padding: 10px;
+  transition: transform 0.3s ease;
+  border: 2px solid #ff0000;
+  cursor: pointer;
+}
+
+.quote-container {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 30px 0;
+  max-width: 80%;
+  box-shadow: 0 8px 32px rgba(255, 0, 0, 0.3);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  position: relative;
+  z-index: 20;
+}
+
+.birthday-quote {
+  font-size: 1.2rem;
+  font-style: italic;
+  color: #fff;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.confetti-button, .audio-button {
+  background: linear-gradient(45deg, #ff0000, #000000);
+  border: none;
+  color: white;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  margin: 15px;
+  box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  font-family: 'Bitcount', sans-serif;
+  font-weight: bold;
+  position: relative;
+  z-index: 20;
+  border: 2px solid #ff0000;
+}
+
+.confetti-button:hover, .audio-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.6);
+  background: linear-gradient(45deg, #ff3333, #333333);
+}
+
+.confetti-button:active, .audio-button:active {
+  transform: translateY(1px);
+}
+
+/* Balloons animation */
+.balloons-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.balloon {
+  position: absolute;
+  top: 100%;
+  user-select: none;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  animation: float 15s infinite ease-in;
+}
+
+@keyframes float {
+  0% {
+    transform: translateY(0) translateX(0);
+  }
+  100% {
+    transform: translateY(-100vh) translateX(20px);
+  }
+}
+
+/* Floating hearts */
+.heart {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Shooting stars */
+.star {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Sparkles effect */
+.sparkles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.sparkle {
+  position: absolute;
+  color: #ff0000;
+  text-shadow: 0 0 5px rgba(255, 255, 255, 0.8);
+}
+
+/* Interactive stars */
+.interactive-star {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+}
+
+/* Special message */
+.interactive-star {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);
+}
+
+/* Special message */
+.special-message {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 30px;
+  max-width: 80%;
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+}
+
+.special-message p {
+  margin: 0;
+  font-size: 1.1rem;
+  color: #fff;
+}
+
+.wish-card {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 10px;
+  padding: 15px;
+  margin: 10px 0;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 0, 0, 0.2);
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+}
+
+.wish-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 0, 0, 0.4);
+}
+
+.wish-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.wish-time {
+  font-size: 0.8rem;
+  color: #ff9999;
+}
+
+.wish-text {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.wish-card.special {
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 15px;
+  padding: 20px;
+  margin: 15px;
+  box-shadow: 0 8px 32px rgba(255, 0, 0, 0.3);
+  border: 1px solid rgba(255, 0, 0, 0.3);
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  width: 100%;
+  max-width: 250px;
+  height: 150px;
+  transition: all 0.3s ease;
+  box-sizing: border-box;
+}
+
+.wish-card.special:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 40px rgba(255, 0, 0, 0.5);
+}
+
+.wish-icon {
+  font-size: 2rem;
+  color: #ff0000;
+  margin-bottom: 10px;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+}
+
+.wish-card.special p {
+  margin: 0;
+  font-size: 1rem;
+  color: #fff;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.wish-input-container {
+  position: relative;
+  margin-bottom: 15px;
+}
+
+.wish-input-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 5px;
+}
+
+.wish-char-count {
+  font-size: 0.8rem;
+  color: #ff9999;
+}
+
+.export-wishes {
+  background: linear-gradient(45deg, #000000, #ff0000);
+  border: none;
+  color: white;
+  padding: 8px 15px;
+  font-size: 0.9rem;
+  border-radius: 20px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.3s ease;
+  font-family: 'Bitcount', sans-serif;
+  font-weight: bold;
+  border: 1px solid #ff0000;
+}
+
+.export-wishes:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(255, 0, 0, 0.4);
+  background: linear-gradient(45deg, #333333, #ff3333);
+}
+
+.export-wishes:active {
+  transform: translateY(1px);
+}
+
+.wishes-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.delete-wish {
+  background: rgba(255, 0, 0, 0.3);
+  border: none;
+  color: white;
+  width: 25px;
+  height: 25px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.delete-wish:hover {
+  background: rgba(255, 0, 0, 0.5);
+  transform: scale(1.1);
+}
+
+.heart-icon, .star-icon {
+  color: #ff0000;
+  font-size: 1.5rem;
+  animation: pulse 2s infinite;
+}
+
+/* Hero section */
+.hero-section {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(5px);
+}
+
+.hero-content {
+  text-align: center;
+  max-width: 90%;
+  background: linear-gradient(135deg, rgba(139, 0, 0, 0.8), rgba(0, 0, 0, 0.8));
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+  border: 2px solid #ff0000;
+  position: relative;
+}
+
+.hero-image {
+  width: 200px;
+  height: 200px;
+  object-fit: contain;
+  border-radius: 50%;
+  border: 5px solid #ff0000;
+  box-shadow: 0 0 30px rgba(255, 0, 0, 0.7);
+  margin-bottom: 20px;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+
+.hero-image:hover {
+  transform: scale(1.05);
+}
+
+.hero-title {
+  font-size: 2.5rem;
+  margin: 20px 0;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 0, 0, 0.7);
+  background: linear-gradient(to right, #ff0000, #ffffff, #ff0000);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-message {
+  font-size: 1.2rem;
+  margin: 20px 0;
+  color: #fff;
+  max-width: 600px;
+  line-height: 1.6;
+}
+
+.hero-close {
+  background: linear-gradient(45deg, #ff0000, #000000);
+  border: none;
+  color: white;
+  padding: 12px 25px;
+  font-size: 1rem;
+  border-radius: 30px;
+  cursor: pointer;
+  margin-top: 20px;
+  box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+  font-family: 'Bitcount', sans-serif;
+  font-weight: bold;
+  border: 2px solid #ff0000;
+}
+
+.hero-close:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.6);
+  background: linear-gradient(45deg, #ff3333, #333333);
+}
+
+/* Image modal */
+.image-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.9);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(5px);
+  cursor: pointer;
+}
+
+.modal-content {
+  position: relative;
+  max-width: 90%;
+  max-height: 90%;
+  background: rgba(0, 0, 0, 0.8);
+  border-radius: 15px;
+  padding: 20px;
+  box-shadow: 0 0 50px rgba(255, 0, 0, 0.7);
+  border: 2px solid #ff0000;
+  cursor: default;
+}
+
+.enlarged-image {
+  max-width: 80vw;
+  max-height: 70vh;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.modal-close {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #ff0000;
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+  background: #ff3333;
+  transform: scale(1.1);
+}
+
+.modal-caption {
+  margin-top: 15px;
+  color: white;
+  font-size: 1.2rem;
+  text-align: center;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .birthday-headline {
+    font-size: 2.5rem;
+  }
+  
+  .images-container {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .birthday-image {
+    width: 120px;
+    height: 120px;
+  }
+  
+  .quote-container {
+    max-width: 95%;
+    padding: 15px;
+  }
+  
+  .birthday-quote {
+    font-size: 1rem;
+  }
+  
+  .special-message {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .hero-content {
+    padding: 20px;
+  }
+  
+  .hero-image {
+    width: 150px;
+    height: 150px;
+  }
+  
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .wish-card {
+    padding: 12px;
+  }
+  
+  .wish-text {
+    font-size: 0.9rem;
+  }
+  
+  .wish-card.special {
+    width: 150px;
+    height: 120px;
+    margin: 10px;
+    padding: 15px;
+  }
+  
+  .wish-card.special p {
+    font-size: 0.9rem;
+  }
+  
+  .wish-input-container {
+    margin-bottom: 10px;
+  }
+  
+  .wish-input-info {
+    margin-top: 3px;
+  }
+  
+  .wish-char-count {
+    font-size: 0.7rem;
+  }
+  
+  .export-wishes {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+  
+  .delete-wish {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .birthday-headline {
+    font-size: 2rem;
+  }
+  
+  .birthday-image {
+    width: 100px;
+    height: 100px;
+  }
+  
+  .confetti-button, .audio-button {
+    padding: 12px 20px;
+    font-size: 1rem;
+  }
+  
+  .special-message {
+    padding: 15px;
+  }
+  
+  .special-message p {
+    font-size: 1rem;
+  }
+  
+  .hero-content {
+    padding: 15px;
+  }
+  
+  .hero-title {
+    font-size: 1.8rem;
+  }
+  
+  .hero-message {
+    font-size: 1rem;
+  }
+  
+  .wish-card.special {
+    width: 120px;
+    height: 100px;
+    margin: 8px;
+    padding: 12px;
+  }
+  
+  .wish-card.special p {
+    font-size: 0.8rem;
+  }
+  
+  .wish-icon {
+    font-size: 1.5rem;
+  }
+  
+  .wish-input-container {
+    margin-bottom: 8px;
+  }
+  
+  .wish-input-info {
+    margin-top: 2px;
+  }
+  
+  .wish-char-count {
+    font-size: 0.6rem;
+  }
+  
+  .export-wishes {
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+  
+  .delete-wish {
+    width: 18px;
+    height: 18px;
+  }
+}
+
+/* Floating gift boxes */
+.gift-box {
+  position: absolute;
+  z-index: 5;
+  pointer-events: none;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Interactive balloons */
+.interactive-balloon {
+  position: absolute;
+  z-index: 5;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease;
+}
+
+.interactive-balloon:hover {
+  transform: scale(1.2);
+}
+
+/* Cake clicked animation */
+.cake-clicked {
+  animation: cakePulse 1s ease;
+}
+
+@keyframes cakePulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* Birthday subheading */
+.birthday-subheading {
+  font-size: 2rem;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+  margin-top: 10px;
+  margin-bottom: 30px;
+  background: linear-gradient(to right, #ffffff, #ff0000, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: pulse 3s infinite;
+}
+
+/* Share button */
+.share-button {
+  background: linear-gradient(45deg, #000000, #ff0000);
+  border: none;
+  color: white;
+  padding: 15px 30px;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  cursor: pointer;
+  margin: 15px;
+  box-shadow: 0 4px 15px rgba(255, 0, 0, 0.4);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  font-family: 'Bitcount', sans-serif;
+  font-weight: bold;
+  position: relative;
+  z-index: 20;
+  border: 2px solid #ff0000;
+}
+
+.share-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(255, 0, 0, 0.6);
+  background: linear-gradient(45deg, #333333, #ff3333);
+}
+
+.share-button:active {
+  transform: translateY(1px);
+}
+
+/* Responsive design for new elements */
+@media (max-width: 768px) {
+  .birthday-subheading {
+    font-size: 1.5rem;
+  }
+  
+  .share-button {
+    padding: 12px 25px;
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .birthday-subheading {
+    font-size: 1.2rem;
+  }
+  
+  .share-button {
+    padding: 10px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .wish-card {
+    padding: 10px;
+  }
+  
+  .wish-text {
+    font-size: 0.85rem;
+  }
+}

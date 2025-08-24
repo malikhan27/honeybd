@@ -1,0 +1,208 @@
+import React, { useState, useEffect, useRef } from 'react';
+import './App.css';
+import Confetti from 'react-confetti';
+import { motion } from 'framer-motion';
+import { FaPlay, FaPause, FaGift } from 'react-icons/fa';
+
+// Birthday quotes for rotation
+const birthdayQuotes = [
+  "The more you give, the more you receive. Happy Birthday!",
+  "Count your life with smiles, not tears. Count your age with friends, not years. Happy Birthday!",
+  "May your birthday be filled with many happy hours and your life with many happy birthdays!",
+  "Wishing you a day filled with happiness and a year filled with joy. Happy Birthday!",
+  "May your troubles be less and your blessings be more, and nothing but happiness come through your door."
+];
+
+function App() {
+  // State variables
+  const [windowSize, setWindowSize] = useState({
+    width: window.innerWidth,
+    height: window.innerHeight,
+  });
+  const [confetti, setConfetti] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [currentQuote, setCurrentQuote] = useState(0);
+  const audioRef = useRef(null);
+
+  // Handle window resize for confetti
+  useEffect(() => {
+    const handleResize = () => {
+      setWindowSize({
+        width: window.innerWidth,
+        height: window.innerHeight,
+      });
+    };
+
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Auto-rotate birthday quotes
+  useEffect(() => {
+    const quoteInterval = setInterval(() => {
+      setCurrentQuote((prev) => (prev + 1) % birthdayQuotes.length);
+    }, 5000); // Change quote every 5 seconds
+
+    return () => clearInterval(quoteInterval);
+  }, []);
+
+  // Auto-play confetti on page load
+  useEffect(() => {
+    setConfetti(true);
+    const timer = setTimeout(() => {
+      setConfetti(false);
+    }, 5000); // Stop confetti after 5 seconds
+
+    return () => clearTimeout(timer);
+  }, []);
+
+  // Handle audio play/pause
+  const toggleAudio = () => {
+    if (isPlaying) {
+      // Pause audio
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      setIsPlaying(false);
+    } else {
+      // Play audio
+      if (audioRef.current) {
+        audioRef.current.play().catch(e => console.log("Audio play failed:", e));
+      }
+      setIsPlaying(true);
+    }
+  };
+
+  // Trigger extra confetti
+  const triggerConfetti = () => {
+    setConfetti(true);
+    const timer = setTimeout(() => {
+      setConfetti(false);
+    }, 3000); // Stop confetti after 3 seconds
+
+    return () => clearTimeout(timer);
+  };
+
+  return (
+    <div className="App">
+      {/* Background audio element */}
+      <audio ref={audioRef} loop>
+        <source src="/assets/audio/birthday-music.mp3" type="audio/mpeg" />
+        Your browser does not support the audio element.
+      </audio>
+
+      {/* Confetti effect */}
+      {confetti && (
+        <Confetti
+          width={windowSize.width}
+          height={windowSize.height}
+          recycle={true}
+          numberOfPieces={500}
+        />
+      )}
+
+      {/* Rising balloons animation */}
+      <div className="balloons-container">
+        {[...Array(15)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="balloon"
+            animate={{
+              y: [-100, windowSize.height + 100],
+              x: [0, Math.random() * 100 - 50],
+            }}
+            transition={{
+              duration: 10 + Math.random() * 10,
+              repeat: Infinity,
+              repeatType: "reverse",
+            }}
+            style={{
+              left: `${Math.random() * 100}%`,
+              fontSize: `${20 + Math.random() * 30}px`,
+            }}
+          >
+            🎈
+          </motion.div>
+        ))}
+      </div>
+
+      {/* Main content */}
+      <div className="content">
+        {/* Animated headline */}
+        <motion.h1
+          className="birthday-headline"
+          initial={{ opacity: 0, y: -50 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 1 }}
+        >
+          Happy Birthday <span className="name">Honey</span>!
+        </motion.h1>
+
+        {/* Birthday images */}
+        <div className="images-container">
+          <motion.img
+            src="/assets/images/balloons.png"
+            alt="Balloons"
+            className="birthday-image"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+          />
+          <motion.img
+            src="/assets/images/cake.png"
+            alt="Birthday Cake"
+            className="birthday-image"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+          />
+          <motion.img
+            src="/assets/images/gifts.png"
+            alt="Gifts"
+            className="birthday-image"
+            whileHover={{ scale: 1.1 }}
+            whileTap={{ scale: 0.9 }}
+          />
+        </div>
+
+        {/* Rotating birthday quote */}
+        <motion.div
+          className="quote-container"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+        >
+          <p className="birthday-quote">
+            "{birthdayQuotes[currentQuote]}"
+          </p>
+        </motion.div>
+
+        {/* Extra confetti button */}
+        <motion.button
+          className="confetti-button"
+          onClick={triggerConfetti}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1 }}
+        >
+          <FaGift /> Extra Celebration!
+        </motion.button>
+
+        {/* Audio control button */}
+        <motion.button
+          className="audio-button"
+          onClick={toggleAudio}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.2 }}
+        >
+          {isPlaying ? <><FaPause /> Pause Music</> : <><FaPlay /> Play Music</>}
+        </motion.button>
+      </div>
+    </div>
+  );
+}
+
+export default App;
